@@ -43,7 +43,7 @@ Claude never reads Gemini's whole process. It reads a short report, checks it, a
 
 <p align="center"><img src="docs/flow.png" alt="Decision flow: which skill runs" width="720"></p>
 
-<sub>Diagram source: <code>docs/flow.dot</code> (Graphviz). Rebuild with <code>dot -Tpng -Gdpi=160 docs/flow.dot -o docs/flow.png</code>.</sub>
+<sub>Diagram generated with Gemini (via the gemini-web-hemat skill). A Graphviz version of the same flow is in <code>docs/flow-source.dot</code>.</sub>
 
 **One rule keeps them from overlapping:**
 
