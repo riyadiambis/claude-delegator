@@ -75,15 +75,21 @@ Prompt disusun Claude dari isi percakapan dan catatan yang relevan, jadi penggun
 
 ### Mode Otomatis lewat browser (BAWAAN)
 Langsung jalan tanpa menawarkan mode manual dulu, selama Claude in Chrome atau browser bawaan tersedia.
+
+**Kapan otomatis sepadan.** Pakai untuk hasil panjang (deep research, ringkasan dokumen, NotebookLM, Canvas). Untuk satu gambar atau jawaban pendek sekali jadi, satu sesi otomatis bisa makan belasan aksi browser dan lebih mahal daripada pengguna menempel prompt sendiri. Di kasus itu, buat prompt-nya dan serahkan ke pengguna, kecuali pengguna minta otomatis.
+
+Langkah:
 1. Buka gemini.google.com (atau notebooklm.google.com) di Claude in Chrome, atau browser bawaan kalau Chrome tidak tersedia. Patuhi "Batas wajar otomatisasi" di atas.
 2. Kalau belum login, minta pengguna login sendiri. Jangan pernah mengetik password.
-3. Pilih model Neon dengan effort High, pilih mode yang sesuai (Deep Research, Canvas, atau buat gambar), ketik prompt, kirim.
-4. Tugas lama seperti deep research: setelah prompt terkirim, berhenti dan minta pengguna menulis "cek" kalau Gemini sudah selesai. Jangan menunggu atau mengecek berulang. Tugas cepat: cek sekali pakai find untuk teks "HASIL>>>", bukan screenshot.
-5. Ambil HANYA teks di antara <<<HASIL dan HASIL>>> (misalnya javascript yang memotong teks halaman di antara dua penanda). Jangan baca seluruh halaman dengan get_page_text.
-6. Gambar: jangan diunduh. Bilang gambarnya ada di tab Gemini. Screenshot kecil (scale 0.5) hanya kalau perlu dilihat.
-7. Canvas: berikan link share atau minta pengguna melihat preview sendiri. Jangan membaca seluruh kodenya kecuali diminta.
+3. Cek model sekali: Neon dengan Tingkat penalaran Tinggi (menu model, submenu "Tingkat penalaran"). Pilih alat yang sesuai di tombol "+": **Buat gambar** untuk gambar (tanpa ini Neon menjawab "hanya menghasilkan teks" dan prompt terbuang), Canvas, atau Deep Research. Pastikan alatnya tercentang sebelum mengirim.
+4. Klik kotak input, ketik satu kata uji, lihat screenshot kecil (scale 0.5) bahwa teks masuk, baru ganti dengan prompt lengkap (ctrl+a lalu ketik). Ukuran jendela bisa berubah dan klik bisa meleset, jadi fokus kotak input harus terbukti sebelum prompt panjang diketik. Kirim dengan Enter atau tombol kirim.
+5. Pop-up atau iklan di halaman: jangan diklik dan jangan tekan Escape. Escape membatalkan respons Gemini yang sedang berjalan. Biarkan saja, atau minta pengguna menutupnya.
+6. Tugas lama seperti deep research: setelah prompt terkirim, berhenti dan minta pengguna menulis "cek" kalau Gemini sudah selesai. Jangan menunggu atau mengecek berulang. Tugas cepat: tunggu sekali (sekitar 20 detik), lalu satu screenshot kecil atau find untuk teks "HASIL>>>".
+7. Ambil HANYA teks di antara <<<HASIL dan HASIL>>> (misalnya javascript yang memotong teks halaman di antara dua penanda). Jangan baca seluruh halaman dengan get_page_text.
+8. Gambar: secara bawaan jangan diunduh sendiri, bilang gambarnya ada di tab Gemini dan minta pengguna mengunduh lalu mengirimnya (atau menaruh di folder repo). Unduh otomatis hanya setelah pengguna memberi izin eksplisit untuk file itu, dan itu butuh akses baca ke folder Downloads di komputernya.
+9. Canvas: berikan link share atau minta pengguna melihat preview sendiri. Jangan membaca seluruh kodenya kecuali diminta.
 
-Batas mode otomatis: satu kali kirim per tugas, kecuali pengguna minta lagi. Kalau error atau UI Gemini berubah setelah 2 kali coba, berhenti dan pindah ke mode manual.
+Batas mode otomatis: satu kali kirim per tugas, kecuali pengguna minta lagi atau kiriman pertama gagal karena kesalahan Claude sendiri. Gabungkan aksi dalam satu batch bila bisa, dan pakai screenshot kecil dan jarang. Kalau error atau UI Gemini berubah setelah 2 kali coba, berhenti dan pindah ke mode manual.
 
 ### Mode Manual (cadangan)
 Dipakai hanya kalau browser tidak tersambung, mode otomatis gagal, batas wajar sudah tercapai, atau pengguna memintanya.
