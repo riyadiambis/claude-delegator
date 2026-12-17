@@ -32,7 +32,7 @@ flowchart TD
 |---|---|---|---|
 | `atur-model` | Claude | Pick Opus, Sonnet or Haiku and the effort level per job; decide when to hand off to a subagent or to Gemini. | Pilih Opus, Sonnet, atau Haiku dan level effort per pekerjaan; tentukan kapan pindah ke subagent atau Gemini. |
 | `gemini-eksekutor` | Gemini CLI (`agy`) | Delegate repetitive file and code work, then verify with one cheap command (report, changed files, analyzer, tests). | Delegasikan kerja berkas dan kode yang repetitif, lalu cek dengan satu perintah murah (laporan, berkas berubah, analisis, tes). |
-| `gemini-web-hemat` | Gemini web | Deep research, reading many papers, images, Canvas previews, brainstorming and drafts. Only a summary block (`<<<HASIL ... HASIL>>>`) comes back to Claude. | Deep research, membaca banyak paper, gambar, preview Canvas, brainstorm, dan draf. Hanya blok ringkasan (`<<<HASIL ... HASIL>>>`) yang kembali ke Claude. |
+| `gemini-web-hemat` | Gemini web + NotebookLM | Deep research, source-grounded Q&A over your papers (NotebookLM), turning scanned or long documents into short Markdown, images, Canvas previews, brainstorming and drafts. Polite automation limits built in. Only a summary block (`<<<HASIL ... HASIL>>>`) comes back to Claude. | Deep research, membaca banyak paper, gambar, preview Canvas, brainstorm, dan draf. Hanya blok ringkasan (`<<<HASIL ... HASIL>>>`) yang kembali ke Claude. |
 
 No overlap / Tidak tumpang tindih: output is a **file change in the repo**, use `gemini-eksekutor`. Output is **knowledge, ideas, images or a preview**, use `gemini-web-hemat`. / Hasilnya **perubahan berkas di repo**, pakai `gemini-eksekutor`. Hasilnya **pengetahuan, ide, gambar, atau preview**, pakai `gemini-web-hemat`.
 
