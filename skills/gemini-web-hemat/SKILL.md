@@ -24,7 +24,8 @@ Aturan cepat: hasilnya berupa perubahan berkas di repo, pakai `gemini-eksekutor`
 
 | Skenario | Jalur |
 |---|---|
-| Satu gambar atau jawaban pendek sekali jadi | Claude menulis prompt, pengguna menempelkannya sendiri |
+| Satu gambar | Otomatis (satu kirim, sedikit langkah). Unduh hanya dengan izin pengguna |
+| Jawaban pendek sekali jadi | Claude menulis prompt, pengguna menempelkannya sendiri |
 | Deep research, ringkasan banyak paper | Otomatis: kirim sekali, lalu berhenti dan tunggu "cek" |
 | Sumber tetap yang ditanya berulang | NotebookLM, dipakai ulang tanpa unggah ulang |
 | Beberapa pertanyaan kecil sekaligus | Gabung jadi satu prompt bernomor, satu kali kirim |
@@ -49,19 +50,21 @@ Otomatisasi berjalan terbuka di akun pengguna, dengan volume kecil. Tidak ada pe
 
 ## Mode Otomatis lewat browser (BAWAAN)
 
-Langsung jalan tanpa menawarkan mode manual dulu, selama Claude in Chrome atau browser bawaan tersedia dan skenarionya sepadan (lihat tabel jalur). Satu sesi otomatis bisa makan belasan aksi, jadi untuk satu gambar atau jawaban pendek, serahkan prompt ke pengguna kecuali dia minta otomatis.
+Langsung jalan tanpa menawarkan mode manual dulu, selama Claude in Chrome atau browser bawaan tersedia dan skenarionya sepadan (lihat tabel jalur). Pengguna lebih suka otomatis daripada manual, jadi itu bawaannya, termasuk untuk satu gambar. Biaya dijaga dengan sedikit langkah: satu kirim, aksi digabung, screenshot kecil. Hanya jawaban pendek yang bisa dibaca langsung di chat yang diserahkan ke pengguna.
 
 1. Buka gemini.google.com (atau notebooklm.google.com). Patuhi batas wajar di atas.
 2. Belum login: minta pengguna login sendiri. Jangan pernah mengetik password.
 3. Cek model sekali (Neon, Tinggi). Pilih alat di tombol "+": **Buat gambar** untuk gambar (tanpa ini Neon menjawab "hanya menghasilkan teks" dan prompt terbuang), Canvas, atau Deep Research. Pastikan alatnya tercentang sebelum mengirim.
 4. Klik kotak input, ketik satu kata uji, lihat screenshot kecil (scale 0.5) bahwa teks masuk, baru ganti dengan prompt lengkap (ctrl+a lalu ketik). Ukuran jendela bisa berubah dan klik bisa meleset. Kirim dengan Enter atau tombol kirim.
 5. Pop-up atau iklan: jangan diklik dan jangan tekan Escape, karena Escape membatalkan respons Gemini. Biarkan, atau minta pengguna menutupnya.
-6. Tugas lama (deep research): setelah terkirim, berhenti dan minta pengguna menulis "cek". Tugas cepat: tunggu sekali (sekitar 20 detik), lalu satu screenshot kecil atau find untuk "HASIL>>>".
-7. Ambil HANYA teks di antara <<<HASIL dan HASIL>>>. Jangan baca seluruh halaman dengan get_page_text.
-8. Gambar: secara bawaan jangan diunduh sendiri. Bilang gambarnya ada di tab Gemini dan minta pengguna mengunduh lalu mengirimnya. Unduh otomatis hanya dengan izin eksplisit pengguna untuk file itu, dan butuh akses baca ke folder Downloads-nya.
+6. Deep Research biasanya menampilkan rencana riset dengan tombol mulai. Cek sekali, klik tombol itu (bagian dari permintaan pengguna), lalu berhenti dan minta pengguna menulis "cek". Tugas cepat: tunggu sekali (sekitar 20 detik), lalu satu screenshot kecil atau find untuk "HASIL>>>".
+7. Ambil HANYA teks di antara <<<HASIL dan HASIL>>>. Jangan baca seluruh halaman dengan get_page_text. Kalau penanda tidak ketemu (laporan Deep Research sering tampil di panel terpisah), baca hanya pesan terakhir Gemini lewat find atau read_page pada elemen itu. Kalau masih tidak ada, minta pengguna menempel blok ringkasannya.
+8. Gambar: setelah jadi, minta izin eksplisit untuk mengunduh (sebut nama file, sumber gemini.google.com, perkiraan ukuran). Dengan izin: klik unduh, minta akses baca ke folder Downloads di komputer pengguna, ambil filenya, lalu salin ke tujuan (misalnya docs/ di repo) dan lihat sekali. Tanpa izin atau tanpa akses: bilang gambarnya ada di tab Gemini dan minta pengguna mengunduh lalu mengirimnya.
 9. Canvas: berikan link share atau minta pengguna melihat preview sendiri.
+10. NotebookLM: pengguna sudah membuka atau memilih notebook-nya. Ajukan pertanyaan di panel obrolan notebook, minta jawaban singkat dengan nomor sitasi, ambil hanya jawaban itu.
+11. Setelah selesai, tutup tab yang Claude buka, kecuali pengguna ingin melihatnya.
 
-Batas: satu kali kirim per tugas, kecuali pengguna minta lagi atau kiriman pertama gagal karena kesalahan Claude sendiri. Gabungkan aksi dalam satu batch bila bisa, screenshot kecil dan jarang. Error atau UI berubah setelah 2 kali coba: berhenti dan pindah ke mode manual.
+Batas: satu kali kirim per tugas, kecuali pengguna minta lagi atau kiriman pertama gagal karena kesalahan Claude sendiri (kirim ulang itu dihitung dalam batas 5 per sesi). Kalau respons terhenti atau error, beri tahu pengguna sebelum mengirim ulang. Gabungkan aksi dalam satu batch bila bisa, screenshot kecil dan jarang. Error atau UI berubah setelah 2 kali coba: berhenti dan pindah ke mode manual.
 
 ## Mode Manual (cadangan)
 

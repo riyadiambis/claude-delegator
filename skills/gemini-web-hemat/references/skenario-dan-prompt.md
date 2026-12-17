@@ -28,7 +28,7 @@ Gabungkan beberapa pertanyaan kecil jadi satu prompt bernomor, supaya cukup satu
 Pengguna yang mengunggah file. Angka penting yang akan masuk naskah dicek ke sumber aslinya.
 
 ## 3. Gambar atau ilustrasi
-Alat "Buat gambar" harus tercentang. Tulis semua teks yang harus muncul di gambar secara persis, sebut warna, rasio, dan gaya. Satu gambar per kirim. Untuk satu gambar, Claude cukup menulis prompt dan pengguna menempelkannya sendiri.
+Alat "Buat gambar" harus tercentang. Tulis semua teks yang harus muncul di gambar secara persis, sebut warna, rasio, dan gaya. Satu gambar per kirim. Setelah jadi, ikuti langkah gambar di mode otomatis (izin unduh, lalu salin ke tujuan). Kalau gambarnya mengandung diagram atau teks, tulis semua teksnya persis di prompt dan periksa hasilnya sekali.
 
 ## 4. Bank soal per bab
 ```
