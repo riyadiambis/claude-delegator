@@ -59,7 +59,7 @@ Optional setting / Pengaturan opsional (`~/.claude/settings.json`):
 ## Requirements / Kebutuhan
 
 - `gemini-eksekutor`: Antigravity CLI (`agy`) installed and signed in. Check models with `agy models`. The "Catatan lingkungan" section holds Windows examples; adjust paths. / CLI Antigravity (`agy`) terpasang dan sudah login. Sesuaikan path di bagian "Catatan lingkungan".
-- `gemini-web-hemat`: a Gemini account. Manual mode needs nothing else. Automatic mode needs Claude in Chrome (or the Claude desktop built-in browser) with you signed in to Gemini. / Akun Gemini. Mode manual tidak butuh apa pun lagi. Mode otomatis butuh Claude in Chrome (atau browser bawaan Claude desktop) dan kamu sudah login ke Gemini.
+- `gemini-web-hemat`: a Gemini account. Automatic mode (default) needs Claude in Chrome (or the Claude desktop built-in browser) with you signed in to Gemini; manual copy-paste is the fallback. / Akun Gemini. Mode otomatis (bawaan) butuh Claude in Chrome (atau browser bawaan Claude desktop) dan kamu sudah login ke Gemini; salin-tempel manual jadi cadangan.
 
 ## Limits / Batas
 

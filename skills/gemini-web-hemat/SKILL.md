@@ -60,12 +60,12 @@ Pakai NotebookLM saat sumbernya tetap dan akan ditanya berulang kali, misalnya k
 ## Batas wajar otomatisasi (wajib)
 
 Otomatisasi berjalan terbuka di akun pengguna, dengan volume kecil. Tidak ada penyamaran.
-- Paling banyak sekitar 5 kali kirim prompt per sesi lewat Mode B. Lebih dari itu, pakai Mode A (manual).
+- Paling banyak sekitar 5 kali kirim prompt per sesi lewat mode otomatis. Lebih dari itu, pakai mode manual.
 - Satu tugas, satu kirim. Tidak ada loop otomatis, tidak ada kirim massal, tidak ada skrip yang berjalan tanpa pengguna.
-- Pengguna hadir di percakapan selama Mode B berjalan.
-- Kalau muncul CAPTCHA, peringatan "aktivitas tidak biasa", atau batas pemakaian: BERHENTI, jangan coba menyelesaikan atau mengakalinya, beri tahu pengguna, dan pindah ke Mode A.
+- Pengguna hadir di percakapan selama mode otomatis berjalan.
+- Kalau muncul CAPTCHA, peringatan "aktivitas tidak biasa", atau batas pemakaian: BERHENTI, jangan coba menyelesaikan atau mengakalinya, beri tahu pengguna, dan pindah ke mode manual.
 - Jangan membuat akun, jangan memakai akun lain, dan jangan mengubah pengaturan akun Google pengguna.
-- Volume besar (puluhan dokumen atau prompt) selalu lewat Mode A atau lewat API resmi, bukan otomatisasi browser.
+- Volume besar (puluhan dokumen atau prompt) selalu lewat mode manual atau lewat API resmi, bukan otomatisasi browser.
 
 ## Prompt otomatis dari percakapan
 
@@ -73,12 +73,8 @@ Prompt disusun Claude dari isi percakapan dan catatan yang relevan, jadi penggun
 
 ## Pilih mode
 
-### Mode A: Manual (default, paling hemat)
-1. Claude menulis prompt siap tempel (template di bawah) langsung di chat.
-2. Pengguna menyalinnya ke Gemini web.
-3. Pengguna menempelkan balik HANYA blok di antara <<<HASIL dan HASIL>>>.
-
-### Mode B: Otomatis lewat browser (hanya kalau pengguna minta)
+### Mode Otomatis lewat browser (BAWAAN)
+Langsung jalan tanpa menawarkan mode manual dulu, selama Claude in Chrome atau browser bawaan tersedia.
 1. Buka gemini.google.com (atau notebooklm.google.com) di Claude in Chrome, atau browser bawaan kalau Chrome tidak tersedia. Patuhi "Batas wajar otomatisasi" di atas.
 2. Kalau belum login, minta pengguna login sendiri. Jangan pernah mengetik password.
 3. Pilih model Neon dengan effort High, pilih mode yang sesuai (Deep Research, Canvas, atau buat gambar), ketik prompt, kirim.
@@ -87,7 +83,13 @@ Prompt disusun Claude dari isi percakapan dan catatan yang relevan, jadi penggun
 6. Gambar: jangan diunduh. Bilang gambarnya ada di tab Gemini. Screenshot kecil (scale 0.5) hanya kalau perlu dilihat.
 7. Canvas: berikan link share atau minta pengguna melihat preview sendiri. Jangan membaca seluruh kodenya kecuali diminta.
 
-Batas Mode B: satu kali kirim per tugas, kecuali pengguna minta lagi. Kalau error atau UI Gemini berubah setelah 2 kali coba, berhenti dan pindah ke Mode A.
+Batas mode otomatis: satu kali kirim per tugas, kecuali pengguna minta lagi. Kalau error atau UI Gemini berubah setelah 2 kali coba, berhenti dan pindah ke mode manual.
+
+### Mode Manual (cadangan)
+Dipakai hanya kalau browser tidak tersambung, mode otomatis gagal, batas wajar sudah tercapai, atau pengguna memintanya.
+1. Claude menulis prompt siap tempel (template di bawah) langsung di chat.
+2. Pengguna menyalinnya ke Gemini web atau NotebookLM.
+3. Pengguna menempelkan balik HANYA blok di antara <<<HASIL dan HASIL>>>.
 
 ## Template prompt ke Gemini
 
