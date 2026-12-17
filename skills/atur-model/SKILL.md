@@ -18,7 +18,8 @@ Yang benar-benar mengganti model hanya empat hal:
 | `"model": "opusplan"` di settings | otomatis | plan mode = Opus, di luar plan mode = Sonnet |
 | `/model`, `/effort` | pengguna (ketik sendiri) | seluruh sesi |
 | Parameter `model` + `effort` pada tool Agent | Claude | hanya subagent itu |
-| `agy` (skill `gemini-eksekutor`) | Claude | di luar Claude |
+| `agy` (skill `gemini-eksekutor`) | Claude | di luar Claude, kerja berkas/kode |
+| Gemini web (skill `gemini-web-hemat`) | Claude lewat browser, atau pengguna salin-tempel | di luar Claude, riset/gambar/Canvas/ide |
 
 Catatan: `opusplan` bisa tidak berlaku di aplikasi desktop atau Cowork. Cek model aktif di awal tugas besar.
 Bila sesi masih Sonnet padahal tugasnya berat (desain, arsitektur, reverse engineering), JANGAN diam saja:
@@ -48,12 +49,14 @@ Aturan:
 - Selesai dalam 1-3 langkah: kerjakan sendiri, jangan buat subagent.
 - Hasil subagent dicek singkat sebelum dipakai.
 - Pekerjaan banyak berkas mekanis atau audit pendapat kedua: skill `gemini-eksekutor`.
+- Deep research, membaca banyak paper, gambar, Canvas, atau ide: skill `gemini-web-hemat`.
 
 ## Urutan memutuskan (jalankan di awal tugas)
 
 1. Selesai dalam 1-3 langkah? Kerjakan langsung.
 2. Perlu membaca/mencari banyak? Subagent `haiku`.
-3. Banyak berkas mekanis? Gemini atau subagent `sonnet`.
+3. Banyak berkas mekanis? Gemini lewat `gemini-eksekutor` atau subagent `sonnet`.
+3b. Riset panjang, banyak paper, gambar, Canvas, atau brainstorm? Sarankan `gemini-web-hemat`.
 4. Butuh penilaian sulit? Cek model sesi; bila bukan Opus, minta `/model opus` atau pakai subagent `opus`.
 5. Satu kalimat ke pengguna: rencana pembagian dan alasannya, lalu jalan.
 

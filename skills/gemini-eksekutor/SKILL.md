@@ -1,12 +1,15 @@
 ---
 name: gemini-eksekutor
-description: Delegasikan pekerjaan ke Gemini lewat CLI Antigravity (agy) untuk hemat token Claude, lalu audit hasilnya. Pakai saat tugas repetitif atau mekanis (banyak berkas serupa, boilerplate, rename massal, dokumentasi, terjemahan), saat butuh audit kode baca-saja dari model lain, atau saat pengguna bilang "pakai Gemini", "suruh agy", "hemat token".
+description: Delegasikan pekerjaan BERKAS dan KODE di repo ke Gemini lewat CLI Antigravity (agy), lalu audit hasilnya dengan cek murah. Pakai saat tugas repetitif atau mekanis (banyak berkas serupa, boilerplate, rename massal, dokumentasi di repo, terjemahan teks UI), saat butuh audit kode baca-saja dari model lain, atau saat pengguna bilang "suruh agy". Riset, gambar, Canvas, dan ide lewat Gemini web memakai gemini-web-hemat.
 ---
 
 # Gemini Eksekutor (agy)
 
 Claude = perencana dan auditor. Gemini (lewat `agy`) = eksekutor tugas mekanis dan auditor kedua.
 Claude tetap bertanggung jawab atas hasil: tidak ada hasil Gemini yang di-commit tanpa dicek.
+
+Batas dengan `gemini-web-hemat`: skill ini hanya untuk hasil berupa perubahan berkas di repo.
+Deep research, membaca paper, gambar, Canvas, brainstorm, dan draf naskah memakai `gemini-web-hemat`.
 
 ## Kapan delegasikan, kapan jangan
 
