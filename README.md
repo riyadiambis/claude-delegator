@@ -41,22 +41,9 @@ Claude never reads Gemini's whole process. It reads a short report, checks it, a
 
 ## Which skill runs? (decision flow)
 
-```mermaid
-flowchart TD
-    A([You give Claude a task]) --> B{Small task?<br/>1 to 3 steps}
-    B -- Yes --> C[Claude does it directly]
-    B -- No --> D{Will it change<br/>files in a code repo?}
-    D -- Yes --> E[gemini-eksekutor<br/>Gemini CLI writes the code]
-    D -- No --> F{Research, long documents,<br/>images or previews?}
-    F -- Yes --> G[gemini-web-hemat<br/>Gemini web or NotebookLM]
-    F -- No --> H[atur-model<br/>pick Opus, Sonnet or Haiku]
-    E --> I[Claude runs one cheap check<br/>report, tests, changed files]
-    G --> J[Claude reads only the<br/>summary block]
-    C --> K([Claude validates and decides])
-    H --> K
-    I --> K
-    J --> K
-```
+<p align="center"><img src="docs/flow.png" alt="Decision flow: which skill runs" width="720"></p>
+
+<sub>Diagram source: <code>docs/flow.dot</code> (Graphviz). Rebuild with <code>dot -Tpng -Gdpi=160 docs/flow.dot -o docs/flow.png</code>.</sub>
 
 **One rule keeps them from overlapping:**
 

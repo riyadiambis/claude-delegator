@@ -1,0 +1,38 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad="0.5", nodesep="0.5", ranksep="0.55", fontname="Inter", label=<<b>Which skill runs?</b>  <font color="#6b7280">Claude × Gemini Tandem</font>>, labelloc=t, fontsize=22];
+  node  [fontname="Inter", fontsize=14, shape=box, style="rounded,filled", penwidth=1.6, margin="0.25,0.14"];
+  edge  [fontname="Inter", fontsize=13, color="#9ca3af", penwidth=1.6, arrowsize=0.8];
+
+  start [label="You give Claude a task", fillcolor="#111827", fontcolor="white", color="#111827"];
+  q1 [label="Small task?\n(1 to 3 steps)", shape=diamond, fillcolor="#f9fafb", color="#d1d5db", fontcolor="#111827"];
+  q2 [label="Will it change files\nin a code repo?", shape=diamond, fillcolor="#f9fafb", color="#d1d5db", fontcolor="#111827"];
+  q3 [label="Research, long docs,\nimages or previews?", shape=diamond, fillcolor="#f9fafb", color="#d1d5db", fontcolor="#111827"];
+
+  direct [label=<<b>Claude does it directly</b>>, fillcolor="#fdeee8", color="#D97757", fontcolor="#7c2d12"];
+  exe [label=<<b>gemini-eksekutor</b><br/><font point-size="12">Gemini CLI (agy) writes the code</font>>, fillcolor="#e8f0fe", color="#4285F4", fontcolor="#1e3a8a"];
+  web [label=<<b>gemini-web-hemat</b><br/><font point-size="12">Gemini web / NotebookLM does the research</font>>, fillcolor="#e8f0fe", color="#4285F4", fontcolor="#1e3a8a"];
+  model [label=<<b>atur-model</b><br/><font point-size="12">pick Opus, Sonnet or Haiku + effort</font>>, fillcolor="#fdeee8", color="#D97757", fontcolor="#7c2d12"];
+
+  chk1 [label="Claude runs ONE cheap check\n(verdict, tests, changed files)", fillcolor="white", color="#d1d5db", fontcolor="#374151", style="rounded,filled,dashed"];
+  chk2 [label="Claude reads ONLY the\n~300-word summary block", fillcolor="white", color="#d1d5db", fontcolor="#374151", style="rounded,filled,dashed"];
+
+  done [label=<<b>Claude validates and decides</b>>, fillcolor="#111827", fontcolor="white", color="#111827"];
+
+  start -> q1;
+  q1 -> direct [label="  yes", fontcolor="#16a34a"];
+  q1 -> q2 [label="  no", fontcolor="#dc2626"];
+  q2 -> exe [label="  yes", fontcolor="#16a34a"];
+  q2 -> q3 [label="  no", fontcolor="#dc2626"];
+  q3 -> web [label="  yes", fontcolor="#16a34a"];
+  q3 -> model [label="  no", fontcolor="#dc2626"];
+  exe -> chk1; web -> chk2;
+  direct -> done; chk1 -> done; chk2 -> done; model -> done;
+
+  legend [shape=plaintext, style="", label=<<table border="0" cellspacing="6"><tr>
+    <td bgcolor="#fdeee8" width="16" height="12"></td><td align="left"><font point-size="12" color="#374151">Claude</font></td>
+    <td width="12"></td>
+    <td bgcolor="#e8f0fe" width="16" height="12"></td><td align="left"><font point-size="12" color="#374151">Gemini</font></td>
+  </tr></table>>];
+  {rank=sink; legend}
+  done -> legend [style=invis];
+}
