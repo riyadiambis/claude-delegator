@@ -1,94 +1,173 @@
 # Claude × Gemini Tandem
 
-**Claude thinks, Gemini does the heavy lifting.** Three Claude skills that cut token use by routing work to the right engine: the right Claude model for judgment, Gemini CLI for bulk code changes, and Gemini web for deep research, images and previews.
+**Claude thinks. Gemini does the heavy lifting.**
 
-**Claude berpikir, Gemini mengerjakan yang berat.** Tiga skill Claude untuk hemat token dengan mengarahkan tiap pekerjaan ke mesin yang tepat: model Claude yang pas untuk menilai, Gemini CLI untuk perubahan kode massal, dan Gemini web untuk deep research, gambar, dan preview.
+Three skills that make Claude use fewer tokens by sending each job to the engine that fits it best. Claude stays the planner and the reviewer. Gemini does the long, repetitive, or bulky work and hands back a short report.
 
-> Skill text is written in Bahasa Indonesia. Claude reads it fine in any language. / Isi skill berbahasa Indonesia.
+> 🇮🇩 Ringkasan Bahasa Indonesia ada di bagian bawah. / Indonesian summary at the bottom.
 
-## Why / Kenapa
+---
 
-Every token Claude spends reading long output, looping builds or browsing dozens of sources is a token not spent on judgment. This kit keeps Claude's context small: Claude plans, writes the prompt, and checks a short report. The long work happens elsewhere.
+## The problem
 
-Setiap token yang Claude habiskan untuk membaca keluaran panjang, mengulang build, atau menjelajah puluhan sumber adalah token yang tidak dipakai untuk menilai. Kit ini menjaga konteks Claude tetap kecil: Claude merencanakan, menulis prompt, dan memeriksa laporan singkat. Pekerjaan panjangnya terjadi di tempat lain.
+Claude is great at judgment, but long work eats its limit fast:
 
-## How it routes / Cara membagi kerja
+- reading 10 PDF papers page by page
+- browsing dozens of web pages for one research question
+- rewriting 30 similar files
+- looping a build until the tests pass
+
+Most of those tokens go to **reading and repeating**, not to **thinking**.
+
+## The idea
+
+Let Claude decide and check. Let Gemini read, search, and type.
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant Claude as Claude (planner + reviewer)
+    participant Gemini as Gemini (worker)
+    You->>Claude: Give a task
+    Claude->>Gemini: Write a clear prompt
+    Gemini->>Gemini: Do the long work
+    Gemini-->>Claude: Short report only
+    Claude-->>You: Checked result + next step
+```
+
+Claude never reads Gemini's whole process. It reads a short report, checks it, and moves on.
+
+---
+
+## Which skill runs? (decision flow)
 
 ```mermaid
 flowchart TD
-    T[Task / Tugas] --> Q{What kind? / Jenis apa?}
-    Q -->|1-3 steps / langkah| C[Claude does it / Claude kerjakan langsung]
-    Q -->|Hard judgment / Penilaian sulit| M[atur-model: Opus/Sonnet/Haiku + effort]
-    Q -->|Many files, code / Banyak berkas, kode| E[gemini-eksekutor: Gemini CLI agy]
-    Q -->|Research, images, Canvas, ideas / Riset, gambar, ide| W[gemini-web-hemat: Gemini web]
-    E --> R[Short report / Laporan singkat]
-    W --> R
-    R --> V[Claude validates / Claude memvalidasi]
+    A([You give Claude a task]) --> B{Small task?<br/>1 to 3 steps}
+    B -- Yes --> C[Claude does it directly]
+    B -- No --> D{Will it change<br/>files in a code repo?}
+    D -- Yes --> E[gemini-eksekutor<br/>Gemini CLI writes the code]
+    D -- No --> F{Research, long documents,<br/>images or previews?}
+    F -- Yes --> G[gemini-web-hemat<br/>Gemini web or NotebookLM]
+    F -- No --> H[atur-model<br/>pick Opus, Sonnet or Haiku]
+    E --> I[Claude runs one cheap check<br/>report, tests, changed files]
+    G --> J[Claude reads only the<br/>summary block]
+    C --> K([Claude validates and decides])
+    H --> K
+    I --> K
+    J --> K
 ```
 
-## Skills
+**One rule keeps them from overlapping:**
 
-| Skill | Engine | EN | ID |
-|---|---|---|---|
-| `atur-model` | Claude | Pick Opus, Sonnet or Haiku and the effort level per job; decide when to hand off to a subagent or to Gemini. | Pilih Opus, Sonnet, atau Haiku dan level effort per pekerjaan; tentukan kapan pindah ke subagent atau Gemini. |
-| `gemini-eksekutor` | Gemini CLI (`agy`) | Delegate repetitive file and code work, then verify with one cheap command (report, changed files, analyzer, tests). | Delegasikan kerja berkas dan kode yang repetitif, lalu cek dengan satu perintah murah (laporan, berkas berubah, analisis, tes). |
-| `gemini-web-hemat` | Gemini web + NotebookLM | Deep research, source-grounded Q&A over your papers (NotebookLM), turning scanned or long documents into short Markdown, images, Canvas previews, brainstorming and drafts. Polite automation limits built in. Only a summary block (`<<<HASIL ... HASIL>>>`) comes back to Claude. | Deep research, tanya jawab bersumber atas paper-mu (NotebookLM), mengubah dokumen scan atau panjang jadi Markdown singkat, gambar, preview Canvas, brainstorm, dan draf. Sudah ada batas wajar otomatisasi. Hanya blok ringkasan (`<<<HASIL ... HASIL>>>`) yang kembali ke Claude. |
+| If the output is... | Use |
+|---|---|
+| a change to files in a repo | `gemini-eksekutor` |
+| knowledge, ideas, a summary, an image, or a preview | `gemini-web-hemat` |
+| a choice of which Claude model and effort to use | `atur-model` |
 
-No overlap / Tidak tumpang tindih: output is a **file change in the repo**, use `gemini-eksekutor`. Output is **knowledge, ideas, images or a preview**, use `gemini-web-hemat`. / Hasilnya **perubahan berkas di repo**, pakai `gemini-eksekutor`. Hasilnya **pengetahuan, ide, gambar, atau preview**, pakai `gemini-web-hemat`.
+---
 
-## Install / Pasang
+## The three skills
 
-**Claude Code**
+### 🧭 `atur-model`: pick the right Claude for the job
+Light work goes to Haiku, normal work to Sonnet, hard judgment to Opus, each with a matching effort level. Long reading and searching move into subagents so only a summary returns to the main chat.
 
+**Example:** "Find where this function is used across the project" runs on a cheap Haiku subagent instead of the main Opus session.
+
+### 🛠️ `gemini-eksekutor`: delegate code work to Gemini CLI
+Claude writes a precise brief, Gemini (through the Antigravity CLI `agy`) edits the files and runs the tests itself, then ends with a short verdict. Claude checks that verdict with one command instead of re-reading every diff.
+
+**Example:** "Create 12 CRUD screens following this pattern" is written by Gemini; Claude only checks the verdict, the changed-file list, and the test result.
+
+### 🌐 `gemini-web-hemat`: send research and media to Gemini web
+Claude opens Gemini web or NotebookLM in your browser, sends the prompt, and pulls back **only** the summary between `<<<HASIL` and `HASIL>>>` (about 300 words), not the whole page.
+
+Good for:
+- **Deep research:** dozens of searches happen in Gemini, Claude gets the findings with source links
+- **Paper Q&A:** ask NotebookLM about your own papers, answers come with citations
+- **Long or scanned documents:** turned into short Markdown before Claude sees them
+- **Images and Canvas previews:** things Claude cannot make itself
+- **Drafts, brainstorming, question banks**
+
+**Example:** "Find research gaps in burned-area mapping with Sentinel-2" becomes one Gemini Deep Research run; Claude receives a short summary, then validates it and finds the gaps.
+
+Built-in fair-use limits: small volume (about 5 sends per session), you stay present, and it stops on any CAPTCHA or warning instead of working around it. Manual copy-paste is the fallback.
+
+---
+
+## Install
+
+### Claude Code
 ```bash
 git clone https://github.com/riyadiambis/claude-gemini-tandem.git
-cp -r claude-gemini-tandem/skills/* ~/.claude/skills/      # all projects / semua proyek
-# or / atau: cp -r claude-gemini-tandem/skills/* <project>/.claude/skills/
+cp -r claude-gemini-tandem/skills/* ~/.claude/skills/
 ```
+Restart Claude Code. To install for one project only, copy into `<project>/.claude/skills/` instead.
 
-Restart Claude Code. / Mulai ulang Claude Code.
-
-Optional setting / Pengaturan opsional (`~/.claude/settings.json`):
-
+Optional (`~/.claude/settings.json`), Opus plans and Sonnet executes:
 ```json
 { "model": "opusplan", "effortLevel": "medium" }
 ```
 
-**Claude app (web/desktop)**: `gemini-web-hemat` also works as a regular Claude skill. Upload its folder as a skill in your Claude settings. / `gemini-web-hemat` juga bisa dipakai sebagai skill di aplikasi Claude. Unggah foldernya sebagai skill di pengaturan Claude.
+### Claude app (web / desktop)
+Upload the `skills/gemini-web-hemat` folder as a skill in your Claude settings. The other two skills are written for Claude Code.
 
-## Requirements / Kebutuhan
+## Requirements
 
-- `gemini-eksekutor`: Antigravity CLI (`agy`) installed and signed in. Check models with `agy models`. The "Catatan lingkungan" section holds Windows examples; adjust paths. / CLI Antigravity (`agy`) terpasang dan sudah login. Sesuaikan path di bagian "Catatan lingkungan".
-- `gemini-web-hemat`: a Gemini account. Automatic mode (default) needs Claude in Chrome (or the Claude desktop built-in browser) with you signed in to Gemini; manual copy-paste is the fallback. / Akun Gemini. Mode otomatis (bawaan) butuh Claude in Chrome (atau browser bawaan Claude desktop) dan kamu sudah login ke Gemini; salin-tempel manual jadi cadangan.
+| Skill | Needs |
+|---|---|
+| `atur-model` | Claude Code |
+| `gemini-eksekutor` | Antigravity CLI (`agy`) installed and signed in (`agy models` to check). Windows path examples inside; adjust to your machine. |
+| `gemini-web-hemat` | A Google account signed in to Gemini and NotebookLM, plus Claude in Chrome (or the Claude desktop built-in browser) for automatic mode |
 
-## Limits / Batas
+## Honest limits
 
-**EN** · A skill is guidance text; it cannot switch the running session's model. Real switching only comes from `opusplan` in settings, `/model` and `/effort` typed by you, the `model`/`effort` parameters on subagents, `agy`, and Gemini web. Gemini output is a draft: Claude still checks numbers, citations and answer keys. Gemini web's interface changes often, so automatic mode falls back to manual after two failed tries.
+- A skill is guidance, not a switch. It cannot change the running session's model by itself; real switching comes from `/model`, `opusplan`, subagent settings, `agy`, or Gemini web.
+- Gemini's output is a draft. Claude still checks numbers, citations, and answer keys.
+- Gemini web's interface changes often. Automatic mode falls back to manual after two failed tries.
+- Google's terms may limit automated use. The skill keeps volume low and never bypasses CAPTCHAs, but heavy daily use is safer through the manual fallback or the official Gemini API.
 
-**ID** · Skill hanya teks panduan; tidak bisa mengganti model sesi yang berjalan. Pergantian nyata hanya dari `opusplan`, `/model` dan `/effort` yang kamu ketik, parameter `model`/`effort` pada subagent, `agy`, dan Gemini web. Hasil Gemini adalah draf: Claude tetap mengecek angka, sitasi, dan kunci jawaban. Tampilan Gemini web sering berubah, jadi mode otomatis kembali ke mode manual setelah dua kali gagal.
+## Works well with
 
-## Also worth installing / Layak dipasang juga
+- [RTK](https://github.com/rtk-ai/rtk): compresses shell output before it reaches Claude (`winget install rtk-ai.rtk`, then `rtk init -g`). It edits `~/.claude/settings.json` (a backup is made); review first.
+- [Ponytail](https://github.com/DietrichGebert/ponytail): makes agents write the smallest change that solves the task. Install in both Claude and `agy` so they follow the same rules.
+  ```bash
+  claude plugin marketplace add DietrichGebert/ponytail
+  claude plugin install ponytail@ponytail
+  agy plugin install https://github.com/DietrichGebert/ponytail
+  ```
 
-- [RTK](https://github.com/rtk-ai/rtk) (Apache-2.0 + BUSL-1.1 for Pro edition): compresses shell command output before it enters context. `winget install rtk-ai.rtk`, then `rtk init -g`, restart Claude Code, check with `rtk gain`. It patches `~/.claude/settings.json` (backup is made); review before installing. / RTK memangkas keluaran perintah shell sebelum masuk konteks. Ia mengubah `~/.claude/settings.json` (ada cadangan); periksa dulu sebelum memasang.
-- [Ponytail](https://github.com/DietrichGebert/ponytail) (MIT, by DietrichGebert): makes agents write the smallest change that fully solves the task. Install it in both agents so Claude and Gemini follow the same rules. / Membuat agen menulis perubahan terkecil yang menyelesaikan tugas. Pasang di kedua agen supaya Claude dan Gemini memakai aturan yang sama.
+---
 
-```bash
-# Claude Code
-claude plugin marketplace add DietrichGebert/ponytail
-claude plugin install ponytail@ponytail
+<details>
+<summary><b>🇮🇩 Bahasa Indonesia</b></summary>
 
-# Antigravity CLI (agy): if it fails with "Access is denied", run it again
-agy plugin install https://github.com/DietrichGebert/ponytail
-```
+### Apa ini?
+Tiga skill supaya Claude hemat token: **Claude berpikir dan memeriksa, Gemini mengerjakan yang berat.** Gemini membaca, mencari, dan mengetik; Claude hanya menerima laporan singkat lalu memvalidasinya.
 
-Antigravity has no always-on hook for Ponytail; for always-on rules copy Ponytail's `AGENTS.md` into your project. / Di Antigravity, Ponytail tidak aktif terus-menerus; salin `AGENTS.md` milik Ponytail ke proyekmu.
+### Skill mana yang jalan?
+- **Tugas kecil (1 sampai 3 langkah):** Claude kerjakan langsung.
+- **Mengubah berkas kode di repo:** `gemini-eksekutor` (Gemini CLI `agy` menulis kode, Claude cek dengan satu perintah).
+- **Riset, dokumen panjang, gambar, preview:** `gemini-web-hemat` (Gemini web atau NotebookLM, Claude hanya membaca ringkasan).
+- **Memilih model Claude:** `atur-model` (Haiku untuk ringan, Sonnet untuk biasa, Opus untuk penilaian sulit).
 
-## Author / Pembuat
+### Cara pasang
+Claude Code: salin folder `skills/*` ke `~/.claude/skills/`, lalu mulai ulang. Aplikasi Claude: unggah folder `skills/gemini-web-hemat` sebagai skill.
 
-Built by **Rahmat Riyadi**, Informatics student at Universitas Mulawarman, as part of a daily research and teaching workflow. / Dibuat oleh **Rahmat Riyadi**, mahasiswa Informatika Universitas Mulawarman, dari alur kerja riset dan mengajar sehari-hari.
+### Batas
+Skill hanya panduan, bukan saklar model. Hasil Gemini adalah draf yang tetap dicek Claude. Mode otomatis Gemini web dibatasi volume kecil, berhenti saat ada CAPTCHA atau peringatan, dan kembali ke salin-tempel manual kalau gagal.
+
+</details>
+
+---
+
+## Author
+
+Built by **Rahmat Riyadi**, Informatics student at Universitas Mulawarman, from a real daily workflow of research (remote sensing, machine learning) and teaching.
 
 [GitHub](https://github.com/riyadiambis) · [LinkedIn](https://linkedin.com/in/riyadi-ofisharu)
 
-## License / Lisensi
+## License
 
 MIT
