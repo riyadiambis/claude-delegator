@@ -18,6 +18,9 @@ Bahan pelatihan "Pelatihan AI untuk Kerja Administrasi" (Balikpapan, 19 Desember
 | tulis-laporan-bertahap | Menulis laporan lewat pertanyaan pilihan ganda dulu |
 | kode-tugas-kuliah | Kode tugas atau praktikum sesuai modul, lengkap dan siap jalan |
 | riset-sitasi-jurnal | Mencari referensi nyata, cek DOI, tabel acuan |
+| ppt-bimbel-sd | Content Brief dan prompt NotebookLM untuk PPT les SD |
+| kalender-kategori | Menaruh jadwal di kalender kategori yang tepat di Google Calendar |
+| game-huruf-anak | Prompt Gemini Canvas untuk game huruf anak TK |
 | gemini-eksekutor, atur-model | Pembagian tugas Claude dan Gemini, pemilihan model hemat |
 
 ## Cara pakai
