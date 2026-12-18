@@ -13,6 +13,11 @@ Bahan pelatihan "Pelatihan AI untuk Kerja Administrasi" (Balikpapan, 19 Desember
 | ppt-ofilabs-gemini | Membuat file .pptx dengan slot ilustrasi dari Gemini |
 | rapikan-format-laporan | Merapikan format laporan .docx tanpa mengubah isi |
 | gemini-web-hemat | Melempar tugas ke Gemini web atau NotebookLM lalu membawa ringkasannya |
+| belajar-materi-kuis | Belajar bertahap: materi, flashcard, lalu diuji dulu |
+| bedah-tugas | Mengubah soal atau ketentuan tugas jadi checklist dan rencana kerja |
+| tulis-laporan-bertahap | Menulis laporan lewat pertanyaan pilihan ganda dulu |
+| kode-tugas-kuliah | Kode tugas atau praktikum sesuai modul, lengkap dan siap jalan |
+| riset-sitasi-jurnal | Mencari referensi nyata, cek DOI, tabel acuan |
 | gemini-eksekutor, atur-model | Pembagian tugas Claude dan Gemini, pemilihan model hemat |
 
 ## Cara pakai
